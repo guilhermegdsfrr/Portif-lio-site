@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guilherme Guedes | Portfólio</title>
+<meta name="claude:search" content="Portfólio de Guilherme Guedes, estudante de programação com foco em back-end. Página com apresentação, habilidades em HTML, CSS e JavaScript, um projeto e contato. Visual escuro com detalhes âmbar e tema claro opcional, no estilo de portfólio de desenvolvedor.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Sora:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<div class="wrap bar">
+<a class="logo" href="#topo">guilherme<b>.dev</b></a>
+<nav>
+<a class="l" href="#sobre">Sobre</a><a class="l" href="#habilidades">Habilidades</a><a class="l" href="#projetos">Projetos</a><a href="#contato">Contato</a>
+<button id="tema" type="button" aria-label="Alternar tema claro e escuro">◐</button>
+</nav>
+</div>
+</header>
+
+<main id="topo">
+<div class="wrap hero">
+<div>
+<p class="oi">Olá, mundo! 👋</p>
+<h1>Eu sou o<br><span>Guilherme Guedes</span></h1>
+<p class="digita">Estudante de programação, aprendendo <b id="digita"></b><span class="cursor"></span></p>
+<div class="btns"><a class="btn p" href="#projetos">Ver projetos</a><a class="btn" href="#contato">Fale comigo</a></div>
+</div>
+<div class="code" aria-hidden="true">
+<div class="top"><i></i><i></i><i></i></div>
+<pre><span class="k">const</span> guilherme = {
+  nome: <span class="s">"Guilherme Guedes"</span>,
+  estuda: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"JavaScript"</span>],
+  foco: <span class="s">"back-end"</span>,
+  aprendendo: <span class="k">true</span>,
+};
+
+<span class="c">// próximo passo: o seu projeto?</span></pre>
+</div>
+</div>
+
+<section id="sobre"><div class="wrap r">
+<p class="tag">01 · Sobre</p>
+<h2>Aprendo fazendo.</h2>
+<div class="sobre">
+<div>
+<p>Estudo programação com HTML, CSS e JavaScript e gosto de entender como as coisas funcionam por trás da tela, do navegador até o servidor.</p>
+<p>Comecei pelo front-end, com o site de sebo de discos que construí em turma, para entender como as páginas funcionam. Agora meu foco é o back-end: servidores, APIs e bancos de dados. Meu objetivo é crescer como desenvolvedor, um projeto por vez.</p>
+</div>
+<div class="nums">
+<div class="num"><b>3</b><span>tecnologias no dia a dia</span></div>
+<div class="num"><b>1</b><span>projeto publicado aqui</span></div>
+<div class="num"><b>∞</b><span>vontade de aprender</span></div>
+</div>
+</div>
+</div></section>
+
+<section id="habilidades"><div class="wrap r">
+<p class="tag">02 · Habilidades</p>
+<h2>O que eu uso.</h2>
+<div class="grade">
+<div class="card"><div class="ico">&lt;/&gt;</div><h3>HTML</h3><p>Estrutura semântica: páginas organizadas, acessíveis e fáceis de manter.</p></div>
+<div class="card"><div class="ico">{ }</div><h3>CSS</h3><p>Layouts com Flexbox e Grid, responsividade e pequenos detalhes de animação.</p></div>
+<div class="card"><div class="ico">JS</div><h3>JavaScript</h3><p>Interações e lógica que fazem a página reagir ao que a pessoa faz.</p></div>
+<div class="card"><div class="ico">Git</div><h3>Git e GitHub</h3><p>Versionamento do código e publicação de sites com GitHub Pages e Netlify.</p></div>
+</div>
+</div></section>
+
+<section id="projetos"><div class="wrap r">
+<p class="tag">03 · Projetos</p>
+<h2>O que eu construí.</h2>
+<div class="grade um">
+
+<article class="card proj">
+<div class="thumb"><img src="disco.webp" alt="Disco de vinil do Lado B" width="170" height="170"></div>
+<div class="t">
+<h3>Lado B</h3>
+<p>Site de um sebo de discos de vinil, com acervo, trocas, eventos e contato. Projeto feito em turma.</p>
+<div class="tags"><span>HTML</span><span>CSS</span><span>Responsivo</span></div>
+<div class="links"><a href="https://ladob-caminhosdigitais.netlify.app/inicio/inicio" target="_blank" rel="noopener">Ver site →</a><a href="https://github.com/guilhermegdsfrr/LadoB" target="_blank" rel="noopener">Código</a></div>
+</div>
+</article>
+</div>
+</div></section>
+
+<section id="contato"><div class="wrap r">
+<div class="contato">
+<p class="tag">04 · Contato</p>
+<h2>Vamos construir algo juntos?</h2>
+<p>Estou aprendendo e aberto a novos projetos, ideias e conversas sobre programação.</p>
+<div class="btns">
+<a class="btn p" href="mailto:guilherme.gds.frr@gmail.com">Enviar e-mail</a>
+<a class="btn" href="https://github.com/guilhermegdsfrr" target="_blank" rel="noopener">GitHub</a>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer>© 2026 Guilherme Guedes. Feito com HTML, CSS e JavaScript.</footer>
+
+<script>
+const raiz=document.documentElement;
+try{const t=localStorage.getItem("tema");if(t)raiz.setAttribute("data-theme",t)}catch(e){}
+document.getElementById("tema").onclick=()=>{
+ const escuro=raiz.getAttribute("data-theme")?raiz.getAttribute("data-theme")==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+ const novo=escuro?"light":"dark";raiz.setAttribute("data-theme",novo);
+ try{localStorage.setItem("tema",novo)}catch(e){}
+};
+const palavras=["lógica de programação","APIs e servidores","bancos de dados","JavaScript com Node.js"],el=document.getElementById("digita");
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=palavras[0]}else{
+ let p=0,i=0,apaga=false;
+ (function tick(){
+  const w=palavras[p];i+=apaga?-1:1;el.textContent=w.slice(0,i);
+  let d=apaga?35:75;
+  if(!apaga&&i===w.length){apaga=true;d=1400}else if(apaga&&i===0){apaga=false;p=(p+1)%palavras.length;d=350}
+  setTimeout(tick,d);
+ })();
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.15});
+document.querySelectorAll(".r").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
